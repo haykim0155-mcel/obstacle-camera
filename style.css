@@ -1,0 +1,199 @@
+/* ===== 全体設定 ===== */
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100dvh; /* 全画面崩れ対策 */
+    overflow: hidden;
+    background: black;
+    font-family: sans-serif;
+}
+
+/* ===== 表示エリア全体 ===== */
+#cameraArea {
+    position: relative;
+    width: 100vw;
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ===== 動画映像 ===== */
+#video {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%); /* 画面回転時も常に真ん中に固定 */
+}
+
+/* ===== 撮影画像（表示していないだけ） ===== */
+#canvas {
+    display: none;
+}
+
+/* ===== 十字線 ===== */
+#verticalLine {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 2px;
+    height: 100%;
+    background: rgba(255, 0, 0, 0.8);
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+#horizontalLine {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: rgba(255, 0, 0, 0.8);
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+/* ===== 情報表示（右上に2段表示） ===== */
+#infoArea {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px black;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 6px 12px;
+    border-radius: 6px;
+    z-index: 10;
+}
+
+.info-row {
+    display: flex;
+    gap: 15px;
+}
+
+/* ===== 左上：入力欄 ===== */
+#inputArea {
+    position: absolute;
+    /* 「15px」＋「スマホごとの下部セーフエリア高さ」を自動加算 */
+    bottom: calc(15px + env(safe-area-inset-bottom));
+    left: calc(15px + env(safe-area-inset-left));
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px black;
+    z-index: 100;
+}
+
+/* ===== 灯器番号の入力欄 ===== */
+#lamp {
+    width: 90px;
+    font-size: 16px;
+    padding: 6px;
+    border-radius: 6px;
+    border: 2px solid white;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+}
+
+/* ===== 右下：撮影ボタン（セーフエリア自動追従） ===== */
+#captureButton {
+    position: absolute;
+    /* 「15px」＋「スマホごとの下部セーフエリア高さ」を自動加算 */
+    bottom: calc(15px + env(safe-area-inset-bottom));
+    right: calc(15px + env(safe-area-inset-right));
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    color: white;
+    background: red;
+    border: 3px solid white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    z-index: 100;
+}
+
+/* ===== 撮影ボタンを押したときの動き ===== */
+#captureButton:active {
+    background: darkred;
+    transform: scale(0.95);
+}
+
+/* ===== プレビュー画面 ===== */
+#previewArea {
+    position: relative;
+    width: 100vw;
+    height: 100dvh;
+    background: black;
+    text-align: center;
+}
+
+#previewImage {
+    max-width: 100%;
+    max-height: calc(100dvh - 80px);
+    object-fit: contain;
+}
+
+#buttonGroup {
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+#saveButton, #backButton {
+    padding: 10px 25px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#saveButton { background: #4CAF50; color: white; }
+#backButton { background: #f44336; color: white; }
+
+/* ===== 保存メッセージ（ボタンの上に表示＆見やすく装飾） ===== */
+#saveMessage {
+    margin: 10px auto;
+    font-size: 20px;
+    font-weight: bold;
+    color: #4CAF50;
+    text-shadow: 1px 1px 3px black;
+    min-height: 28px; /* 文字がない時も高さ枠を確保してレイアウト崩れを防止 */
+}
+
+/* ===== iPhone用 センサー許可ボタン（最前面に配置） ===== */
+#sensorButton {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 9999; /* 最前面に表示 */
+    padding: 15px 25px;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+    background: #007AFF;
+    border: 3px solid white;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    cursor: pointer;
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <!-- PWA用の設定を追加 -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#000000">
+    <title>障害物撮影用カメラアプリ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="cameraArea">
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="canvas"></canvas>
+        
+        <!-- 十字線 -->
+        <div id="verticalLine"></div>
+        <div id="horizontalLine"></div>
+        
+        <!-- 情報表示（2段レイアウト） -->
+        <div id="infoArea">
+            <div class="info-row">
+                <span id="lampInfo">灯器番号：A-17</span>
+                <span id="directionInfo">方角：0°</span>
+                <span id="angleInfo">仰角：0.0°</span>
+            </div>
+            <div class="info-row">
+                <span id="locationInfo">位置：取得中...</span>
+                <span id="timeInfo">日時：----</span>
+            </div>
+        </div>
+
+        <!-- 左上の入力欄 -->
+        <div id="inputArea">
+            <label for="lamp">灯器番号</label>
+            <input type="text" id="lamp" value="A-17">
+        </div>
+
+        <!-- 撮影ボタン -->
+        <button id="captureButton">撮影</button>
+
+        <!-- iPhoneセンサーボタン -->
+        <button id="sensorButton" style="display:none;">センサーを有効にする</button>
+    </div>
+
+    <!-- プレビュー画面 -->
+    <div id="previewArea" style="display:none;">
+        <img id="previewImage">
+        <!-- メッセージをボタンの上に移動 -->
+        <div id="saveMessage"></div>
+        <div id="buttonGroup">
+            <button id="saveButton">保存</button>
+            <button id="backButton">撮影に戻る</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
