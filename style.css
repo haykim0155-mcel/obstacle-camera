@@ -172,12 +172,13 @@ html, body {
 
 /* ===== 保存メッセージ（ボタンの上に表示＆見やすく装飾） ===== */
 #saveMessage {
-    margin: 10px auto;
-    font-size: 20px;
     font-weight: bold;
     color: #4CAF50;
     text-shadow: 1px 1px 3px black;
-    min-height: 28px; /* 文字がない時も高さ枠を確保してレイアウト崩れを防止 */
+    min-height: 18px; 
+    font-size: 14px;
+    margin-top: 4px;
+    margin-bottom: 4px;
 }
 
 /* ===== iPhone用 センサー許可ボタン（最前面に配置） ===== */
