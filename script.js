@@ -266,3 +266,14 @@ if ('serviceWorker' in navigator) {
         .then(() => console.log('オフライン準備完了！'))
         .catch((err) => console.log('SWエラー:', err));
 }
+
+// ========================================
+// 灯器番号のリアルタイム更新処理（追加分）
+// ========================================
+// 1. 入力欄の文字が変わった瞬間に右上の表示を書き換える
+lamp.addEventListener("input", () => {
+    lampInfo.textContent = "灯器番号：" + lamp.value;
+});
+
+// 2. アプリ起動時に、現在入力欄に入っている初期値を右上にセットする
+lampInfo.textContent = "灯器番号：" + lamp.value;
